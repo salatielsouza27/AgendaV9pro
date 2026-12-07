@@ -7,8 +7,8 @@ from sqlalchemy import (
     Float,
     Boolean,
     Date,
-    Time,
     DateTime,
+    Time,
     ForeignKey
 )
 
@@ -25,21 +25,14 @@ class Usuario(Base):
 
     __tablename__ = "usuarios"
 
-    id = Column(
-        Integer,
-        primary_key=True,
-        index=True
-    )
+    id = Column(Integer, primary_key=True, index=True)
 
-    nome = Column(
-        String(150),
-        nullable=False
-    )
+    nome = Column(String(150), nullable=False)
 
     usuario = Column(
         String(100),
-        unique=True,
-        nullable=False
+        nullable=False,
+        unique=True
     )
 
     senha = Column(
@@ -95,8 +88,7 @@ class Cliente(Base):
     )
 
     nascimento = Column(
-        Date,
-        nullable=True
+        Date
     )
 
     observacoes = Column(
@@ -192,6 +184,7 @@ class Servico(Base):
 
     valor = Column(
         Float,
+        nullable=False,
         default=0
     )
 
@@ -267,6 +260,11 @@ class Agendamento(Base):
         String(1000)
     )
 
+    valor_servico = Column(
+        Float,
+        default=0
+    )
+
     criado_em = Column(
         DateTime,
         default=datetime.utcnow
@@ -289,7 +287,7 @@ class Agendamento(Base):
 
 
 # =====================================================
-# FINANCEIRO
+# MOVIMENTAÇÃO FINANCEIRA
 # =====================================================
 
 class MovimentoFinanceiro(Base):
@@ -307,14 +305,18 @@ class MovimentoFinanceiro(Base):
         ForeignKey("agendamentos.id")
     )
 
+    data_movimento = Column(
+        Date,
+        nullable=False
+    )
+
     descricao = Column(
         String(200)
     )
 
     valor = Column(
         Float,
-        nullable=False,
-        default=0
+        nullable=False
     )
 
     tipo = Column(
@@ -322,9 +324,44 @@ class MovimentoFinanceiro(Base):
         default="Receita"
     )
 
-    data_movimento = Column(
-        Date,
-        nullable=False
+    forma_pagamento = Column(
+        String(50)
+    )
+
+    criado_em = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
+
+
+# =====================================================
+# CONFIGURAÇÕES
+# =====================================================
+
+class Configuracao(Base):
+
+    __tablename__ = "configuracoes"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    empresa = Column(
+        String(200)
+    )
+
+    telefone = Column(
+        String(50)
+    )
+
+    email = Column(
+        String(200)
+    )
+
+    endereco = Column(
+        String(300)
     )
 
     criado_em = Column(
