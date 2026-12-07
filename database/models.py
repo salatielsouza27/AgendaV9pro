@@ -1,25 +1,25 @@
+from datetime import datetime
+
 from sqlalchemy import (
     Column,
     Integer,
     String,
-    Boolean,
     Float,
+    Boolean,
     Date,
+    DateTime,
     Time,
-    ForeignKey,
-    DateTime
+    ForeignKey
 )
 
 from sqlalchemy.orm import relationship
 
-from datetime import datetime
-
 from database.connection import Base
 
 
-# ==========================
+# =====================================================
 # USUÁRIOS
-# ==========================
+# =====================================================
 
 class Usuario(Base):
 
@@ -57,10 +57,15 @@ class Usuario(Base):
         default=True
     )
 
+    criado_em = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
 
-# ==========================
+
+# =====================================================
 # CLIENTES
-# ==========================
+# =====================================================
 
 class Cliente(Base):
 
@@ -90,8 +95,7 @@ class Cliente(Base):
     )
 
     nascimento = Column(
-        Date,
-        nullable=True
+        Date
     )
 
     observacoes = Column(
@@ -108,10 +112,15 @@ class Cliente(Base):
         default=datetime.utcnow
     )
 
+    agendamentos = relationship(
+        "Agendamento",
+        back_populates="cliente"
+    )
 
-# ==========================
+
+# =====================================================
 # PROFISSIONAIS
-# ==========================
+# =====================================================
 
 class Profissional(Base):
 
@@ -151,10 +160,15 @@ class Profissional(Base):
         default=datetime.utcnow
     )
 
+    agendamentos = relationship(
+        "Agendamento",
+        back_populates="profissional"
+    )
 
-# ==========================
+
+# =====================================================
 # SERVIÇOS
-# ==========================
+# =====================================================
 
 class Servico(Base):
 
@@ -195,68 +209,4 @@ class Servico(Base):
         default=datetime.utcnow
     )
 
-
-# ==========================
-# AGENDAMENTOS
-# ==========================
-
-class Agendamento(Base):
-
-    __tablename__ = "agendamentos"
-
-    id = Column(
-        Integer,
-        primary_key=True,
-        index=True
-    )
-
-    cliente_id = Column(
-        Integer,
-        ForeignKey("clientes.id")
-    )
-
-    profissional_id = Column(
-        Integer,
-        ForeignKey("profissionais.id")
-    )
-
-    servico_id = Column(
-        Integer,
-        ForeignKey("servicos.id")
-    )
-
-    data = Column(
-        Date,
-        nullable=False
-    )
-
-    hora = Column(
-        Time,
-        nullable=False
-    )
-
-    status = Column(
-        String(50),
-        default="Agendado"
-    )
-
-    observacao = Column(
-        String(1000)
-    )
-
-    criado_em = Column(
-        DateTime,
-        default=datetime.utcnow
-    )
-
-    cliente = relationship(
-        "Cliente"
-    )
-
-    profissional = relationship(
-        "Profissional"
-    )
-
-    servico = relationship(
-        "Servico"
-    )
+    agendamentos
