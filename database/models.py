@@ -9,7 +9,7 @@ from sqlalchemy import (
     Date,
     DateTime,
     Time,
-    ForeignKey
+    ForeignKey,
 )
 
 from sqlalchemy.orm import relationship
@@ -17,19 +17,15 @@ from sqlalchemy.orm import relationship
 from database.connection import Base
 
 
-# =====================================================
+# ==========================================================
 # USUÁRIOS
-# =====================================================
+# ==========================================================
 
 class Usuario(Base):
 
     __tablename__ = "usuarios"
 
-    id = Column(
-        Integer,
-        primary_key=True,
-        index=True
-    )
+    id = Column(Integer, primary_key=True, index=True)
 
     nome = Column(
         String(150),
@@ -63,9 +59,9 @@ class Usuario(Base):
     )
 
 
-# =====================================================
+# ==========================================================
 # CLIENTES
-# =====================================================
+# ==========================================================
 
 class Cliente(Base):
 
@@ -95,7 +91,8 @@ class Cliente(Base):
     )
 
     nascimento = Column(
-        Date
+        Date,
+        nullable=True
     )
 
     observacoes = Column(
@@ -114,13 +111,14 @@ class Cliente(Base):
 
     agendamentos = relationship(
         "Agendamento",
-        back_populates="cliente"
+        back_populates="cliente",
+        cascade="all, delete-orphan"
     )
 
 
-# =====================================================
+# ==========================================================
 # PROFISSIONAIS
-# =====================================================
+# ==========================================================
 
 class Profissional(Base):
 
@@ -162,13 +160,14 @@ class Profissional(Base):
 
     agendamentos = relationship(
         "Agendamento",
-        back_populates="profissional"
+        back_populates="profissional",
+        cascade="all, delete-orphan"
     )
 
 
-# =====================================================
+# ==========================================================
 # SERVIÇOS
-# =====================================================
+# ==========================================================
 
 class Servico(Base):
 
@@ -209,4 +208,121 @@ class Servico(Base):
         default=datetime.utcnow
     )
 
-    agendamentos
+    agendamentos = relationship(
+        "Agendamento",
+        back_populates="servico",
+        cascade="all, delete-orphan"
+    )
+
+
+# ==========================================================
+# AGENDAMENTOS
+# ==========================================================
+
+class Agendamento(Base):
+
+    __tablename__ = "agendamentos"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    cliente_id = Column(
+        Integer,
+        ForeignKey("clientes.id")
+    )
+
+    profissional_id = Column(
+        Integer,
+        ForeignKey("profissionais.id")
+    )
+
+    servico_id = Column(
+        Integer,
+        ForeignKey("servicos.id")
+    )
+
+    data = Column(
+        Date,
+        nullable=False
+    )
+
+    hora = Column(
+        Time,
+        nullable=False
+    )
+
+    status = Column(
+        String(50),
+        default="Agendado"
+    )
+
+    observacao = Column(
+        String(1000)
+    )
+
+    criado_em = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
+
+    cliente = relationship(
+        "Cliente",
+        back_populates="agendamentos"
+    )
+
+    profissional = relationship(
+        "Profissional",
+        back_populates="agendamentos"
+    )
+
+    servico = relationship(
+        "Servico",
+        back_populates="agendamentos"
+    )
+
+
+# ==========================================================
+# MOVIMENTAÇÃO FINANCEIRA
+# ==========================================================
+
+class MovimentoFinanceiro(Base):
+
+    __tablename__ = "movimentos_financeiros"
+
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
+
+    agendamento_id = Column(
+        Integer,
+        ForeignKey("agendamentos.id")
+    )
+
+    descricao = Column(
+        String(200)
+    )
+
+    valor = Column(
+        Float,
+        default=0
+    )
+
+    tipo = Column(
+        String(30),
+        default="Receita"
+    )
+
+    data_movimento = Column(
+        Date,
+        nullable=False
+    )
+
+    criado_em = Column(
+        DateTime,
+        default=datetime.utcnow
+    )
