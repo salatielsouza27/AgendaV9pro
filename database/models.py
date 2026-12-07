@@ -7,9 +7,9 @@ from sqlalchemy import (
     Float,
     Boolean,
     Date,
-    DateTime,
     Time,
-    ForeignKey,
+    DateTime,
+    ForeignKey
 )
 
 from sqlalchemy.orm import relationship
@@ -17,15 +17,19 @@ from sqlalchemy.orm import relationship
 from database.connection import Base
 
 
-# ==========================================================
+# =====================================================
 # USUÁRIOS
-# ==========================================================
+# =====================================================
 
 class Usuario(Base):
 
     __tablename__ = "usuarios"
 
-    id = Column(Integer, primary_key=True, index=True)
+    id = Column(
+        Integer,
+        primary_key=True,
+        index=True
+    )
 
     nome = Column(
         String(150),
@@ -59,9 +63,9 @@ class Usuario(Base):
     )
 
 
-# ==========================================================
+# =====================================================
 # CLIENTES
-# ==========================================================
+# =====================================================
 
 class Cliente(Base):
 
@@ -111,14 +115,13 @@ class Cliente(Base):
 
     agendamentos = relationship(
         "Agendamento",
-        back_populates="cliente",
-        cascade="all, delete-orphan"
+        back_populates="cliente"
     )
 
 
-# ==========================================================
+# =====================================================
 # PROFISSIONAIS
-# ==========================================================
+# =====================================================
 
 class Profissional(Base):
 
@@ -160,14 +163,13 @@ class Profissional(Base):
 
     agendamentos = relationship(
         "Agendamento",
-        back_populates="profissional",
-        cascade="all, delete-orphan"
+        back_populates="profissional"
     )
 
 
-# ==========================================================
+# =====================================================
 # SERVIÇOS
-# ==========================================================
+# =====================================================
 
 class Servico(Base):
 
@@ -210,14 +212,13 @@ class Servico(Base):
 
     agendamentos = relationship(
         "Agendamento",
-        back_populates="servico",
-        cascade="all, delete-orphan"
+        back_populates="servico"
     )
 
 
-# ==========================================================
+# =====================================================
 # AGENDAMENTOS
-# ==========================================================
+# =====================================================
 
 class Agendamento(Base):
 
@@ -231,17 +232,20 @@ class Agendamento(Base):
 
     cliente_id = Column(
         Integer,
-        ForeignKey("clientes.id")
+        ForeignKey("clientes.id"),
+        nullable=False
     )
 
     profissional_id = Column(
         Integer,
-        ForeignKey("profissionais.id")
+        ForeignKey("profissionais.id"),
+        nullable=False
     )
 
     servico_id = Column(
         Integer,
-        ForeignKey("servicos.id")
+        ForeignKey("servicos.id"),
+        nullable=False
     )
 
     data = Column(
@@ -284,9 +288,9 @@ class Agendamento(Base):
     )
 
 
-# ==========================================================
-# MOVIMENTAÇÃO FINANCEIRA
-# ==========================================================
+# =====================================================
+# FINANCEIRO
+# =====================================================
 
 class MovimentoFinanceiro(Base):
 
@@ -309,11 +313,12 @@ class MovimentoFinanceiro(Base):
 
     valor = Column(
         Float,
+        nullable=False,
         default=0
     )
 
     tipo = Column(
-        String(30),
+        String(20),
         default="Receita"
     )
 
