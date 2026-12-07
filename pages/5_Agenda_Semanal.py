@@ -1,13 +1,16 @@
-try:
+import streamlit as st
+import pandas as pd
 
-    clientes = (
-        db.query(Cliente)
-        .filter(Cliente.ativo.is_(True))
-        .order_by(Cliente.nome)
-        .all()
-    )
+from datetime import date
+from datetime import timedelta
 
-except Exception as e:
+from database.connection import SessionLocal
 
-    st.exception(e)
-    st.stop()
+from database.models import (
+    Cliente,
+    Profissional,
+    Servico,
+    Agendamento
+)
+
+db = SessionLocal()
